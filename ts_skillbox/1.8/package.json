@@ -1,0 +1,24 @@
+{
+  "name": "image-cropper",
+  "version": "1.0.0",
+  "description": "Image cropping application with Parcel bundler",
+  "main": "index.js",
+  "scripts": {
+    "start": "parcel index.html --open",
+    "build": "parcel build index.html --dist-dir dist",
+    "clean": "rm -rf .parcel-cache dist"
+  },
+  "keywords": [
+    "image-cropper",
+    "parcel",
+    "cropperjs"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "parcel": "^2.12.0"
+  },
+  "dependencies": {
+    "cropperjs": "^1.6.2"
+  }
+}

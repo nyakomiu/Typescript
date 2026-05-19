@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Cropper</title>
+  <link rel="stylesheet" href="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="container">
+    <p class="title">You can crop image and download after</p>
+
+    <div id="result" class="hidden">
+      <div class="frame-outer">
+        <div class="frame-inner">
+          <img id="preview" alt="">
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input type="file" id="fileInput" accept="image/*" hidden>
+      <label for="fileInput" class="btn">Upload image</label>
+      <button id="cropBtn">Crop image</button>
+      <button id="downloadBtn">Download new image</button>
+    </div>
+
+    <div class="editor">
+      <img id="image">
+    </div>
+  </div>
+
+  <!-- ВАЖНО: без type="module", без import -->
+  <script src="https://unpkg.com/cropperjs@1.6.2/dist/cropper.min.js"></script>
+  <script src="./index.js"></script>
+</body>
+</html>

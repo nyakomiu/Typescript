@@ -1,0 +1,99 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: white;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.title {
+  text-align: center;
+  font-size: 20px;
+  color: black;
+  margin-bottom: 30px;
+}
+
+/* Результат с двумя рамками */
+#result {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+#result:not(.hidden) {
+  display: block;
+}
+
+.hidden {
+  display: none;
+}
+
+.frame-outer {
+  display: inline-block;
+  padding: 10px;
+  background: white;
+  border: 2px solid black;
+}
+
+.frame-inner {
+  padding: 10px;
+  background: white;
+  border: 2px solid black;
+}
+
+#preview {
+  max-width: 400px;
+  max-height: 400px;
+  display: block;
+  background: white;  /* Добавили белый фон */
+}
+
+/* Кнопки */
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.btn, #cropBtn, #downloadBtn {
+  padding: 10px 20px;
+  font-size: 14px;
+  background: white;
+  border: 1px solid black;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+}
+
+.btn:hover, #cropBtn:hover, #downloadBtn:hover {
+  background: #f0f0f0;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Область с изображением */
+.editor {
+  border: 1px solid black;
+  padding: 20px;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#image {
+  max-width: 100%;
+  max-height: 500px;
+  display: block;
+}
