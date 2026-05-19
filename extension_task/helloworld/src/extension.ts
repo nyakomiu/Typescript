@@ -1,26 +1,88 @@
-// The module 'vscode' contains the VS Code extensibility API
-// Import the module and reference it with the alias vscode in your code below
 import * as vscode from 'vscode';
+import * as markdownItContainer from 'markdown-it-container';
 
-// This method is called when your extension is activated
-// Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
+    console.log('Markdown Custom Syntax extension activated!');
 
-	// Use the console to output diagnostic information (console.log) and errors (console.error)
-	// This line of code will only be executed once when your extension is activated
-	console.log('Congratulations, your extension "helloworld" is now active!');
+    const insertAlert = vscode.commands.registerCommand('markdown.insertAlert', () => {
+        const editor = vscode.window.activeTextEditor;
+        if (editor) {
+            editor.edit(editBuilder => {
+                editBuilder.insert(editor.selection.active, '\n:::alert\nYour alert text here\n:::\n');
+            });
+        }
+    });
+    
+    const insertSpoiler = vscode.commands.registerCommand('markdown.insertSpoiler', () => {
+        const editor = vscode.window.activeTextEditor;
+        if (editor) {
+            editor.edit(editBuilder => {
+                editBuilder.insert(editor.selection.active, '\n???spoiler "Click to reveal"\nHidden content here\n???\n');
+            });
+        }
+    });
+    
+    context.subscriptions.push(insertAlert, insertSpoiler);
 
-	// The command has been defined in the package.json file
-	// Now provide the implementation of the command with registerCommand
-	// The commandId parameter must match the command field in package.json
-	const disposable = vscode.commands.registerCommand('helloworld.helloWorld', () => {
-		// The code you place here will be executed every time your command is executed
-		// Display a message box to the user
-		vscode.window.showInformationMessage('Hello World from extension!');
-	});
+    return {
+        extendMarkdownIt(md: any) {
+            // Плагин для alert блоков
+            md.use(markdownItContainer, 'alert', {
+                validate: (params: string) => {
+                    return params.trim().match(/^alert\s*$/);
+                },
+                render: (tokens: any[], idx: number) => {
+                    const token = tokens[idx];
+                    
+                    if (token.nesting === 1) {
+                        // Открывающий тег
+                        return '<div class="custom-alert">\n';
+                    } else {
+                        // Закрывающий тег
+                        return '</div>\n';
+                    }
+                }
+            });
 
-	context.subscriptions.push(disposable);
+            md.use(markdownItContainer, 'spoiler', {
+                marker: '?',
+                validate: (params: string) => {
+                    return params.trim().match(/^spoiler\s+(.+)$/);
+                },
+                render: (tokens: any[], idx: number) => {
+                    const token = tokens[idx];
+                    const matches = token.info.trim().match(/^spoiler\s+(.+)$/);
+                    
+                    if (token.nesting === 1) {
+                        // Открывающий тег - получаем заголовок
+                        const title = matches ? matches[1] : 'Spoiler';
+                        // Убираем кавычки если они есть
+                        const cleanTitle = title.replace(/^["']|["']$/g, '');
+                        return `<details class="custom-spoiler">\n<summary>${cleanTitle}</summary>\n<div class="spoiler-content">\n`;
+                    } else {
+                        // Закрывающий тег
+                        return `</div>\n</details>\n`;
+                    }
+                }
+            });
+
+            md.use(markdownItContainer, 'spoiler-short', {
+                marker: '?',
+                validate: (params: string) => {
+                    return params.trim() === 'spoiler';
+                },
+                render: (tokens: any[], idx: number) => {
+                    const token = tokens[idx];
+                    
+                    if (token.nesting === 1) {
+                        return '<details class="custom-spoiler">\n<summary>Spoiler</summary>\n<div class="spoiler-content">\n';
+                    } else {
+                        return '</div>\n</details>\n';
+                    }
+                }
+            });
+            
+            return md;
+        }
+    };
 }
-
-// This method is called when your extension is deactivated
-export function deactivate() {}
